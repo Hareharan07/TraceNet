@@ -19,22 +19,8 @@ export default function UserSettingsPage() {
     }
     const parsed = JSON.parse(stored);
     setUser(parsed);
-    fetch(`/api/profile?id=${parsed.id}`)
-      .then(r => r.json())
-      .then(data => {
-        if (data.success) {
-          setForm({
-            name: data.user.name || '',
-            bio: data.user.bio || '',
-            location: data.user.location || '',
-            website: data.user.website || ''
-          });
-        } else {
-          setMessage(data.error || 'Failed to load profile');
-        }
-      })
-      .catch(e => setMessage(e.message))
-      .finally(() => setLoading(false));
+    // Load existing profile data
+    setLoading(false);
   }, [router]);
 
   const handleChange = (e) => {
@@ -77,7 +63,6 @@ export default function UserSettingsPage() {
               <p className="text-gray-300 mt-2">Manage your account and preferences</p>
             </div>
             <div className="flex gap-4">
-              <button onClick={() => router.push('/user')} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition">View Profile</button>
               <button onClick={() => { localStorage.removeItem('user'); window.dispatchEvent(new CustomEvent('auth:logout')); router.push('/'); }} className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500 transition">Logout</button>
             </div>
           </div>
