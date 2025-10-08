@@ -71,7 +71,10 @@ export default function UserSettingsPage() {
       <div className="max-w-2xl w-full bg-white/90 backdrop-blur-md rounded-xl shadow-2xl p-10 space-y-6 animate-fadeIn">
         <div className="flex items-center justify-between">
           <h1 className="text-3xl font-bold text-gray-800">User Settings</h1>
-          <button onClick={() => router.push('/user')} className="text-sm text-blue-600 hover:underline">Back</button>
+          <div className="flex gap-3">
+            <button onClick={() => router.push('/user')} className="text-sm text-blue-600 hover:underline">View Profile</button>
+            <button onClick={() => { localStorage.removeItem('user'); window.dispatchEvent(new CustomEvent('auth:logout')); router.push('/'); }} className="text-sm text-red-600 hover:underline">Logout</button>
+          </div>
         </div>
         {loading ? (
           <p className="text-gray-600">Loading...</p>
