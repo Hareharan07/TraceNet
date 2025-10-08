@@ -1097,7 +1097,13 @@
     "idx_messages_chat_id",
     "ON",
     "messages",
-    "chat_id"
+    "chat_id",
+    "neondatabase",
+    "neondb",
+    "RNFM",
+    "wudo",
+    "pooler",
+    "sslmode"
   ],
   "ignorePaths": [
     "node_modules/**",

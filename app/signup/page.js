@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from 'next/navigation';
 import Link from "next/link";
 
 export default function SignupPage() {
@@ -8,6 +9,7 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +22,10 @@ export default function SignupPage() {
       const data = await res.json();
       if (data.success) {
         setMessage("Signup successful!");
-        // Redirect or handle success
+        try {
+          localStorage.setItem('user', JSON.stringify(data.user));
+        } catch {}
+        router.push('/');
       } else {
         setMessage(data.error || "Signup failed");
       }

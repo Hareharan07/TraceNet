@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from 'next/navigation';
 import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,7 +21,12 @@ export default function LoginPage() {
       const data = await res.json();
       if (data.success) {
         setMessage("Login successful!");
-        // Redirect or handle success
+        // Persist minimal user session client-side (placeholder – replace with real auth later)
+        try {
+          localStorage.setItem('user', JSON.stringify(data.user));
+        } catch {}
+        // Redirect to home
+        router.push('/');
       } else {
         setMessage(data.error || "Login failed");
       }
