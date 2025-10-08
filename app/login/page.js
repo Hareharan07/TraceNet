@@ -21,12 +21,13 @@ export default function LoginPage() {
       const data = await res.json();
       if (data.success) {
         setMessage("Login successful!");
-        // Persist minimal user session client-side (placeholder – replace with real auth later)
         try {
           localStorage.setItem('user', JSON.stringify(data.user));
+          // Dispatch a custom event so UserMenu can react immediately
+          window.dispatchEvent(new CustomEvent('auth:login', { detail: data.user }));
         } catch {}
-        // Redirect to home
-        router.push('/');
+        // Small delay to ensure storage/event propagate
+        setTimeout(() => router.push('/'), 50);
       } else {
         setMessage(data.error || "Login failed");
       }

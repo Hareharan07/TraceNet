@@ -24,8 +24,9 @@ export default function SignupPage() {
         setMessage("Signup successful!");
         try {
           localStorage.setItem('user', JSON.stringify(data.user));
+          window.dispatchEvent(new CustomEvent('auth:login', { detail: data.user }));
         } catch {}
-        router.push('/');
+        setTimeout(() => router.push('/'), 50);
       } else {
         setMessage(data.error || "Signup failed");
       }
