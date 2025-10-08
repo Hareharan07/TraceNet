@@ -22,7 +22,11 @@ export default function Navbar() {
       setActiveIndex(1);
       return;
     }
-  // user-specific nav item no longer needed; dedicated floating button handles this
+    if (pathname === '/user/settings') {
+      setItems(["Home", "Chat", "Services", "Contact", "Library", "Settings"]);
+      setActiveIndex(5);
+      return;
+    }
     // Default set
     setItems(["Home", "Chat", "Services", "Contact", "Library"]);
     setActiveIndex(0);
@@ -30,12 +34,14 @@ export default function Navbar() {
 
   const handleClick = (index) => {
     setActiveIndex(index);
-  if (index === 0) {
+    if (index === 0) {
       router.push('/');
     } else if (items[index] === "Login") {
       router.push('/login');
     } else if (items[index] === "Sign up") {
       router.push('/signup');
+    } else if (items[index] === "Settings") {
+      router.push('/user/settings');
     }
   };
 

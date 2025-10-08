@@ -7,7 +7,7 @@ export default function UserMenu() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState(null);
-  const [hydrated, setHydrated] = useState(false); // avoid hydration mismatch
+  const [hydrated, setHydrated] = useState(false); 
 
   useEffect(() => {
     setHydrated(true);
