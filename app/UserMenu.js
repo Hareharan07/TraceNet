@@ -52,7 +52,7 @@ export default function UserMenu() {
               <p className="font-semibold">{user.name || 'User'}</p>
               <p className="text-xs break-all">{user.email}</p>
               <div className="flex gap-2 pt-2">
-                <button onClick={() => { setIsOpen(false); router.push('/user'); }} className="flex-1 bg-black text-white px-3 py-2 rounded-full text-xs hover:opacity-90 transition">Details</button>
+                <button onClick={() => { setIsOpen(false); router.push('/user/settings'); }} className="flex-1 bg-black text-white px-3 py-2 rounded-full text-xs hover:opacity-90 transition">Details</button>
                 <button onClick={() => { localStorage.removeItem('user'); window.dispatchEvent(new CustomEvent('auth:logout')); setIsOpen(false); router.push('/'); }} className="flex-1 bg-red-600 text-white px-3 py-2 rounded-full text-xs hover:bg-red-500 transition">Logout</button>
               </div>
             </div>
