@@ -53,7 +53,7 @@ export default function UserSettingsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black p-4">
+    <main className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black p-4 pt-20">
       <div className="max-w-6xl mx-auto space-y-8 animate-fadeIn">
         {/* Header */}
         <div className="bg-white/10 backdrop-blur-md rounded-xl shadow-2xl p-6 border border-white/20">
