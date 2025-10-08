@@ -34,8 +34,8 @@ export default function UserMenu() {
   }
 
   // Guest (not logged in) – show existing login/signup dropdown
-  return (
-    <div className="fixed top-7 right-6 z-50">
+  return hydrated ? (
+    <div className="fixed top-7 right-6 z-50" suppressHydrationWarning>
       <button onClick={() => setIsOpen(!isOpen)} className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg" aria-haspopup="true" aria-expanded={isOpen} aria-label="Account menu">
         <svg className="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 20 20">
           <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -51,5 +51,5 @@ export default function UserMenu() {
         </div>
       </div>
     </div>
-  );
+  ) : null;
 }
