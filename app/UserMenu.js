@@ -2,32 +2,62 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function UserMenu() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [hydrated, setHydrated] = useState(false); 
+  const [profileImage, setProfileImage] = useState(''); 
 
   useEffect(() => {
     setHydrated(true);
-    const load = () => {
+    const load = async () => {
       try {
         const stored = localStorage.getItem('user');
-        setUser(stored ? JSON.parse(stored) : null);
-      } catch { setUser(null); }
+        const userData = stored ? JSON.parse(stored) : null;
+        setUser(userData);
+        
+        // Load profile image if user exists
+        if (userData?.id) {
+          console.log('UserMenu: Loading profile for user ID:', userData.id);
+          try {
+            const res = await fetch(`/api/profile?id=${userData.id}`);
+            const data = await res.json();
+            console.log('UserMenu: Profile data received:', data);
+            if (data.success && data.profile?.profile_image_url) {
+              console.log('UserMenu: Setting profile image:', data.profile.profile_image_url);
+              setProfileImage(data.profile.profile_image_url);
+            } else {
+              console.log('UserMenu: No profile image found');
+              setProfileImage('');
+            }
+          } catch (error) {
+            console.error('Error loading profile image:', error);
+          }
+        } else {
+          console.log('UserMenu: No user data found');
+        }
+      } catch { 
+        setUser(null); 
+      }
     };
     load();
     const handler = (e) => {
-      if (e.type === 'storage' || e.type.startsWith('auth:')) load();
+      if (e.type === 'storage' || e.type.startsWith('auth:') || e.type === 'profile:updated') {
+        load();
+      }
     };
     window.addEventListener('storage', handler);
     window.addEventListener('auth:login', handler);
     window.addEventListener('auth:logout', handler);
+    window.addEventListener('profile:updated', handler);
     return () => {
       window.removeEventListener('storage', handler);
       window.removeEventListener('auth:login', handler);
       window.removeEventListener('auth:logout', handler);
+      window.removeEventListener('profile:updated', handler);
     };
   }, []);
 
@@ -38,10 +68,22 @@ export default function UserMenu() {
       <div className="fixed top-7 right-6 z-50" suppressHydrationWarning>
         <button
           onClick={() => router.push('/user/settings')}
-          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg bg-white text-black font-semibold hover:scale-105 transition-transform"
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg overflow-hidden bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold hover:scale-105 transition-transform"
           aria-label="User settings"
         >
-          {initial}
+          {profileImage ? (
+            <Image 
+              src={profileImage} 
+              alt="Profile" 
+              width={48} 
+              height={48} 
+              className="w-full h-full object-cover"
+              priority
+              unoptimized
+            />
+          ) : (
+            initial
+          )}
         </button>
       </div>
     );

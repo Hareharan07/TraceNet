@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function UserSettingsPage() {
   const router = useRouter();
@@ -10,6 +11,8 @@ export default function UserSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  const [profileImage, setProfileImage] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem('user');
@@ -19,13 +22,94 @@ export default function UserSettingsPage() {
     }
     const parsed = JSON.parse(stored);
     setUser(parsed);
+    
     // Load existing profile data
-    setLoading(false);
+    const loadProfile = async () => {
+      console.log('Settings: Loading profile for user ID:', parsed.id);
+      try {
+        const res = await fetch(`/api/profile?id=${parsed.id}`);
+        const data = await res.json();
+        console.log('Settings: Profile data received:', data);
+        if (data.success && data.profile) {
+          setForm({
+            name: data.profile.name || '',
+            bio: data.profile.bio || '',
+            location: data.profile.location || '',
+            website: data.profile.website || ''
+          });
+          console.log('Settings: Setting profile image:', data.profile.profile_image_url);
+          setProfileImage(data.profile.profile_image_url || '');
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    loadProfile();
   }, [router]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm(f => ({ ...f, [name]: value }));
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    console.log('File selected:', file);
+    console.log('User:', user);
+    
+    if (!file || !user) {
+      console.log('Missing file or user');
+      return;
+    }
+
+    console.log('Starting upload...');
+    setUploading(true);
+    setMessage('Uploading image...');
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('userId', user.id.toString());
+      
+      console.log('FormData created, making request...');
+
+      const res = await fetch('/api/upload-image', {
+        method: 'POST',
+        body: formData,
+      });
+
+      console.log('Response received:', res.status);
+      const data = await res.json();
+      console.log('Response data:', data);
+      
+      if (data.success) {
+        console.log('Upload successful, updating UI...');
+        setProfileImage(data.imageUrl);
+        setMessage('Profile image updated successfully!');
+        
+        // Update user in localStorage with new image
+        const updatedUser = { ...user, profileImage: data.imageUrl };
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+        setUser(updatedUser);
+        
+        // Trigger a custom event to notify other components
+        window.dispatchEvent(new CustomEvent('profile:updated', { 
+          detail: { profileImage: data.imageUrl } 
+        }));
+        
+      } else {
+        console.error('Upload failed:', data.error);
+        setMessage(data.error || 'Failed to upload image');
+      }
+    } catch (error) {
+      console.error('Image upload error:', error);
+      setMessage('Error uploading image: ' + error.message);
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -77,6 +161,57 @@ export default function UserSettingsPage() {
             {/* Profile Information */}
             <div className="lg:col-span-2 bg-white/10 backdrop-blur-md rounded-xl shadow-2xl p-8 border border-white/20">
               <h2 className="text-2xl font-bold text-white mb-6">Profile Information</h2>
+              
+              {/* Profile Image Upload */}
+              <div className="mb-8">
+                <div className="block text-sm font-semibold text-gray-300 mb-4">Profile Picture</div>
+                <div className="flex items-center gap-6">
+                  <div className="relative">
+                    <div className="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold">
+                      {profileImage ? (
+                        <Image 
+                          src={profileImage} 
+                          alt="Profile" 
+                          width={96} 
+                          height={96} 
+                          className="w-full h-full object-cover"
+                          priority
+                          unoptimized
+                          onError={(e) => {
+                            console.error('Image load error:', e);
+                            setProfileImage(''); // Fallback to initials
+                          }}
+                        />
+                      ) : (
+                        user?.name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || '?'
+                      )}
+                    </div>
+                    {profileImage && (
+                      <div className="absolute -bottom-1 -right-1 text-xs text-green-400">✓</div>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                      id="profile-image"
+                    />
+                    <label
+                      htmlFor="profile-image"
+                      className="cursor-pointer bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition text-sm font-medium"
+                    >
+                      {uploading ? 'Uploading...' : 'Choose Image'}
+                    </label>
+                    <p className="text-xs text-gray-400">JPG, PNG or GIF (max 5MB)</p>
+                    {profileImage && (
+                      <p className="text-xs text-green-400 mt-1">Current: {profileImage.substring(0, 50)}...</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>

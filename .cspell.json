@@ -1104,7 +1104,14 @@
     "wudo",
     "pooler",
     "sslmode",
-    "haspopup"
+  "haspopup",
+  "spxldb",
+  "Digigo",
+  "aiplatform",
+  "Ollama",
+  "turbopack",
+  "genaiscar",
+  "rahulkarthikt"
   ],
   "ignorePaths": [
     "node_modules/**",

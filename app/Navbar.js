@@ -7,10 +7,9 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const [items, setItems] = useState(["Home", "Chat", "Services", "Contact", "Library"]);
+  const [items, setItems] = useState(["Home", "Chat", "Images", "Live", "Multimodal"]);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Update nav items when route or auth state changes
   useEffect(() => {
     if (pathname === '/login') {
       setItems(["Home", "Login"]);
@@ -23,12 +22,31 @@ export default function Navbar() {
       return;
     }
     if (pathname === '/user/settings') {
-      setItems(["Home", "Chat", "Services", "Contact", "Library", "Settings"]);
+      setItems(["Home", "Chat", "Images", "Live", "Multimodal", "Settings"]);
       setActiveIndex(5);
       return;
     }
-    // Default set
-    setItems(["Home", "Chat", "Services", "Contact", "Library"]);
+    if (pathname === '/chat') {
+      setItems(["Home", "Chat", "Images", "Live", "Multimodal"]);
+      setActiveIndex(1);
+      return;
+    }
+    if (pathname === '/image-generator') {
+      setItems(["Home", "Chat", "Images", "Live", "Multimodal"]);
+      setActiveIndex(2);
+      return;
+    }
+    if (pathname === '/live') {
+      setItems(["Home", "Chat", "Images", "Live", "Multimodal"]);
+      setActiveIndex(3);
+      return;
+    }
+    if (pathname === '/test-multimodal') {
+      setItems(["Home", "Chat", "Images", "Live", "Multimodal"]);
+      setActiveIndex(4);
+      return;
+    }
+    setItems(["Home", "Chat", "Images", "Live", "Multimodal"]);
     setActiveIndex(0);
   }, [pathname]);
 
@@ -36,12 +54,20 @@ export default function Navbar() {
     setActiveIndex(index);
     if (index === 0) {
       router.push('/');
+    } else if (items[index] === "Chat") {
+      router.push('/chat');
+    } else if (items[index] === "Images") {
+      router.push('/image-generator');
+    } else if (items[index] === "Live") {
+      router.push('/live');
     } else if (items[index] === "Login") {
       router.push('/login');
     } else if (items[index] === "Sign up") {
       router.push('/signup');
     } else if (items[index] === "Settings") {
       router.push('/user/settings');
+    } else if (items[index] === "Multimodal") {
+      router.push('/test-multimodal');
     }
   };
 
