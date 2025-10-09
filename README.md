@@ -192,11 +192,11 @@ This project is private and proprietary.
 **Rahul KarthiK**
 - GitHub: [@rahul180306](https://github.com/rahul180306)
 **Shankesh Raja**
-GitHub:[@Shankesh05](https://github.com/Shankesh05)
+- GitHub:[@Shankesh05](https://github.com/Shankesh05)
 **Srinidhi R**
-GitHub:[@Sri-1660](https://github.com/Sri-1660)
+- GitHub:[@Sri-1660](https://github.com/Sri-1660)
 **Hareharan**
-GitHub:[@Hareharan07](https://github.com/Hareharan07)
+- GitHub:[@Hareharan07](https://github.com/Hareharan07)
 
 ## 🙏 Acknowledgments
 
