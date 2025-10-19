@@ -3,10 +3,6 @@ import { neon } from '@neondatabase/serverless';
 
 const sql = neon(process.env.DATABASE_URL);
 
-// Note: Now using Google AI API exclusively instead of Vertex AI
-// No Vertex AI initialization needed - simpler and no quota issues!
-
-// Helper function to convert image URL to base64
 async function getImageBase64(imageUrl) {
   if (imageUrl.startsWith('http')) {
     const imageResponse = await fetch(imageUrl);

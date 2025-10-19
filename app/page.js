@@ -18,7 +18,7 @@ export default function Home() {
     { number: "54K+", label: "Transformations", color: "text-pink-400" },
     { number: "8K+", label: "Designers", color: "text-cyan-400" }
   ];
-
+  
   const categories = [
     "AI Models", "Style Transfer", "Image Gen", "Mockups", "3D Renders", 
     "Aesthetic UI", "Concept Art"
